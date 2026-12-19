@@ -23,4 +23,4 @@ Both contact forms send through FormSubmit to the address in `data-to` on each `
 
 The figures from YouTube and Google Scholar are typed in by hand, with the date they were read.
 
-The viewer box on Home uses the free Abacus service (abacus.jasoncameron.dev), namespace `shuvoahmed29.github.io`: counters `viewers`, `male`, `female` and `c-XX` for each country. Each browser is counted once. Country comes from the device time zone. Male and female are what visitors choose themselves. If the service does not answer, the box is hidden.
+The viewer box on Home uses the free Abacus service (abacus.jasoncameron.dev), namespace `shuvoahmed29.github.io`: counters `viewers`, `male`, `female` and `c-XX` for each country. Each browser is counted once. The box stays hidden until 100 viewers (`SHOW` in the script). Country comes from the device time zone. Male and female are what visitors choose themselves. If the service does not answer, the box is hidden.

@@ -559,6 +559,8 @@ document.querySelectorAll('.big8 [data-b]').forEach(e=>{const on=v=>()=>document
 // The country comes from the device's time zone, so no address is looked up. Abacus cannot list its counters, so viewer
 // number k also saves which three countries lead, as one number under v-k, for the next viewer to read.
 if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].includes(location.hostname)){
+  // The box stays hidden until 100 real viewers; counting runs from the first one.
+  const SHOW=100;document.getElementById('vw').hidden=true;
   const $=i=>document.getElementById(i),mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
   const ab=p=>fetch('https://abacus.jasoncameron.dev/'+p).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>j.value),NSP='/shuvoahmed29.github.io/';
   const hit=k=>ab('hit'+NSP+k),get=k=>ab('get'+NSP+k).catch(e=>{if(e===404)return 0;throw e});
@@ -571,7 +573,7 @@ if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].i
   const people=()=>{N=Math.max(N,M+F);up($('vn'),N);up($('nm'),M);up($('nf'),F);up($('nu'),N-M-F);const m=M/N*100,f=F/N*100;$('gm').style.strokeDasharray=m+' '+(100-m);$('gf').style.strokeDasharray=f+' '+(100-f);$('gf').style.strokeDashoffset=-m};
   (async()=>{
     const fresh=!mem.get('viewed');
-    N=fresh?await hit('viewers'):await get('viewers');mem.set('viewed','1');$('vm').textContent='';
+    N=fresh?await hit('viewers'):await get('viewers');mem.set('viewed','1');$('vm').textContent='';$('vw').hidden=N<SHOW;
     [M,F]=await Promise.all([get('male'),get('female')]);people();
     $('ask').hidden=!!mem.get('viewer-gender');
     const mine=fresh&&cc?await hit('c-'+cc):0;
