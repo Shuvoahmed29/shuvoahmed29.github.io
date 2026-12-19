@@ -22,3 +22,5 @@ To add a paper, copy an `<li>` in the Publications section. Set `data-area` to `
 Both contact forms send through FormSubmit to the address in `data-to` on each `<form>`. FormSubmit emails each address once to confirm it, the first time someone sends a message from the live site.
 
 The figures from YouTube and Google Scholar are typed in by hand, with the date they were read.
+
+The viewer count on Home is kept by the free Abacus service (abacus.jasoncameron.dev), in the counter `shuvoahmed29.github.io/academic-portfolio`. Each browser is counted once. If the service does not answer, the box is hidden.
