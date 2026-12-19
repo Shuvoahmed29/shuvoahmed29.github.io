@@ -410,6 +410,7 @@ main>[data-view=academics]{margin-bottom:0}main>[data-view=academics] .sub{margi
 @media(max-width:700px){#lg{padding:0 10px;gap:4px}#lg .i{display:none}}
 @media(min-width:701px){header nav.bar{column-gap:11px}:root[lang=ja] header nav.bar a>.i:first-child{display:none}}@media(min-width:701px) and (max-width:1240px){header nav.bar a>.i:first-child{display:none}}
 :root[lang=ja] .dq,:root[lang=ja] .dq *{letter-spacing:-.04em}
+@media(min-width:701px) and (max-width:1100px){:root[lang=ja] header nav.bar{column-gap:6px}:root[lang=ja] header nav.bar a{font-size:15px}}
 </style>
 <footer style="background:var(--foot);color:#fff;padding:44px 0"><div class="wrap"><p style="font-size:22px;font-weight:700">Interested in working together?</p><p style="margin-top:6px">I welcome research collaborations in robotics, agriculture, deep learning and explainable AI.</p><p style="margin-top:18px"><a class="btn" style="background:#fff;color:#0b3a31;border-color:#fff" href="#contact"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>Contact me</a></p></div></footer>
 <dialog id="lb" aria-label="Photo viewer"><img alt=""><p></p><button id="lp" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><button id="ln" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button><button id="lx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></dialog>
@@ -639,7 +640,13 @@ if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].i
   addEventListener('scroll',()=>{if(lm.matches(':popover-open'))lm.hidePopover()},{passive:true});
   lm.querySelectorAll('[data-g8]').forEach(a=>{if(inClaude)a.target='_blank';a.addEventListener('click',()=>{a.href=a.href.split('#')[0]+location.hash})});
   // Google's translated copy has its own language bar.
-  if(location.hostname.endsWith('.translate.goog'))lg.hidden=true;
+  if(location.hostname.endsWith('.translate.goog')){
+    lg.hidden=true;document.getElementById('vw').hidden=true;
+    // Spell out what machine translation gets wrong, and keep names of papers, people and outlets as they are.
+    const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode())if(!n.parentElement.closest('script,style'))n.data=n.data.replace(/\bPUST\b/g,'Pabna University of Science and Technology').replace(/3rd merit position/g,'ranked third in the class');
+    document.querySelectorAll('h1,mark,.name,.pubs h4,.press h4+p,.wall h4+p').forEach(e=>{e.setAttribute('translate','no');e.classList.add('notranslate')});
+    document.querySelectorAll('span').forEach(e=>{if(/^(Publician|The Next News|News Post 24|The Daily Campus|The Asian Times|CamPost|Bangla Darpan|InfoBangla|PUST Insiders|Aspect Series)/.test(e.textContent)&&!e.children.length){e.setAttribute('translate','no');e.classList.add('notranslate')}});
+  }
   else{let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('lang')}catch{}set(['bn','ja'].includes(l)?l:'en').catch(()=>{})}
 }
 
