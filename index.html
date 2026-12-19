@@ -582,6 +582,13 @@ if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].i
     [...$('tc').children].forEach((li,i)=>{const x=list[i];li.hidden=!x;if(!x)return;li.children[0].textContent=name(x[0]);up(li.children[1],x[1]);li.children[2].style.setProperty('--w',x[1]/N*100+'%')});
   })().catch(()=>{if(!N)$('vw').hidden=true});
   $('ask').addEventListener('click',async e=>{const g=e.target.dataset.g;if(!g)return;$('ask').hidden=true;try{const n=await hit(g);mem.set('viewer-gender',g);g==='male'?M=n:F=n;people()}catch{$('ask').hidden=false}});
+}else if(inClaude||location.protocol==='file:'){
+  // Private preview only: sample numbers, labeled as such, to show the filled box. The live site shows real counts only.
+  const $=i=>document.getElementById(i),N=222,M=148,F=46;
+  $('vm').textContent='Sample numbers for this preview. The live site counts real viewers.';
+  $('vn').textContent=N;$('nm').textContent=M;$('nf').textContent=F;$('nu').textContent=N-M-F;
+  const m=M/N*100,f=F/N*100;$('gm').style.strokeDasharray=m+' '+(100-m);$('gf').style.strokeDasharray=f+' '+(100-f);$('gf').style.strokeDashoffset=-m;
+  [['Bangladesh',131],['India',43],['Japan',29]].forEach(([c,n],i)=>{const l=$('tc').children[i].children;l[0].textContent=c;l[1].textContent=n;l[2].style.setProperty('--w',n/N*100+'%')});
 }
 
 const TO='raihanulhaque1170@gmail.com';
