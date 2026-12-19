@@ -631,7 +631,7 @@ if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].i
   const set=async(l,save)=>{
     if(l!=='en'&&!window.LANGS)await new Promise((y,n)=>{const s=document.createElement('script');s.src='assets/lang.js';s.onload=y;s.onerror=n;document.head.append(s)});
     L=l;if(l!=='en'){D=LANGS[l];low=new Map(Object.entries(D).map(([k,v])=>[k.toLowerCase(),v]))}
-    document.documentElement.lang=l;document.getElementById('lgn').textContent={en:'EN',bn:'বাংলা',ja:'日本語'}[l];
+    document.documentElement.lang=l;document.title=conv('Md. Raihanul Haque');document.getElementById('lgn').textContent={en:'EN',bn:'বাংলা',ja:'日本語'}[l];
     lm.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));walk(document.body);
     if(save)try{localStorage.setItem('lang',l)}catch{}
   };
@@ -644,7 +644,10 @@ if(!inClaude&&location.protocol.startsWith('http')&&!['localhost','127.0.0.1'].i
     lg.hidden=true;document.getElementById('vw').hidden=true;
     // Spell out what machine translation gets wrong, and keep names of papers, people and outlets as they are.
     const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode())if(!n.parentElement.closest('script,style'))n.data=n.data.replace(/\bPUST\b/g,'Pabna University of Science and Technology').replace(/3rd merit position/g,'ranked third in the class');
-    document.querySelectorAll('h1,mark,.name,.pubs h4,.press h4+p,.wall h4+p').forEach(e=>{e.setAttribute('translate','no');e.classList.add('notranslate')});
+    // My name in other scripts. For a language that is not listed, Google translates it.
+    const nm={ar:['محمد ريحان','الحق'],fa:['محمد ریحان','الحق'],ur:['محمد ریحان','الحق'],hi:['मो. रायहानुल','हक'],ne:['मो. रायहानुल','हक'],bn:['মোঃ রায়হানুল','হক'],ja:['エムディ ライハヌル','ハク'],ko:['엠디 라이하눌','하크'],'zh-CN':['穆罕默德·赖哈努尔','·哈克'],'zh-TW':['穆罕默德·賴哈努爾','·哈克'],ru:['Мд. Райханул','Хак'],ta:['எம்.டி. ரைஹானுல்','ஹக்'],te:['ఎం.డి. రైహానుల్','హక్'],th:['เอ็มดี ไรฮานุล','ฮัก']}[new URLSearchParams(location.search).get('_x_tr_tl')],h=document.querySelector('h1');
+    if(nm){h.firstChild.data=nm[0]+(nm[1][0]==='·'?'':' ');h.querySelector('span').firstChild.data=nm[1];h.setAttribute('translate','no');h.classList.add('notranslate')}
+    document.querySelectorAll('mark,.name,.pubs h4,.press h4+p,.wall h4+p').forEach(e=>{e.setAttribute('translate','no');e.classList.add('notranslate')});
     document.querySelectorAll('span').forEach(e=>{if(/^(Publician|The Next News|News Post 24|The Daily Campus|The Asian Times|CamPost|Bangla Darpan|InfoBangla|PUST Insiders|Aspect Series)/.test(e.textContent)&&!e.children.length){e.setAttribute('translate','no');e.classList.add('notranslate')}});
   }
   else{let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('lang')}catch{}set(['bn','ja'].includes(l)?l:'en').catch(()=>{})}
